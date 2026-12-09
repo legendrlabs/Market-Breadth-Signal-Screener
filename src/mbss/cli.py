@@ -31,6 +31,7 @@ def main(argv=None):
     r=sub.add_parser('run',help='Validate local inputs and generate an immutable research report')
     r.add_argument('--input',default='data/normalized');r.add_argument('--output')
     r.add_argument('--as-of',default=None,help='UTC timestamp with timezone; default now')
+    r.add_argument('--prior-observations',default=None,help='Previous immutable MBSS observations.csv for revision detection only')
     r.add_argument('--start',default=None);r.add_argument('--config',default='config/default.json')
     r.add_argument('--cost-bps',type=float,default=None);r.add_argument('--seed',type=int,default=None)
     args=parser.parse_args(argv)
@@ -60,7 +61,8 @@ def main(argv=None):
     result=run(args.input,output,args.as_of or utc_now(),args.start or config.get('start','2000-01-01'),
                seed=args.seed if args.seed is not None else config.get('seed',42),
                cost_bps=args.cost_bps if args.cost_bps is not None else config.get('cost_bps_per_side',0),
-               bootstrap_draws=config.get('bootstrap_draws',2000),config=config)
+               bootstrap_draws=config.get('bootstrap_draws',2000),config=config,
+               prior_observations=args.prior_observations)
     print(json.dumps({'output':str(Path(output).resolve()),'SIGNAL_STATUS':result['assessment']['SIGNAL_STATUS'],'SAFE_TO_ACT':False},indent=2))
     return 0
 
