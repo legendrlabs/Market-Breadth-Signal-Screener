@@ -13,10 +13,11 @@ def reason_codes(flags,fresh=True,rows=0):
     return codes
 
 
-def breadth_diagnostics(frame,sessions,expected_last):
+def breadth_diagnostics(frame,sessions,expected_last,excluded_dates=()):
     """Source-only current-window evidence; never an A/C signal or NDR approval."""
     from mbss.indicators.core import breadth_ratio,ema,expansion_count
     out={'status':'UNVERIFIED_REFERENCE_ONLY','eligible_for_signal':False,
+         'excluded_reference_dates':[], 'revision_warning':None,
          'as_of_session':str(pd.Timestamp(expected_last).date()),
          'observed_session':None,'source_freshness':'MISSING',
          'advances':None,'declines':None,
@@ -27,6 +28,18 @@ def breadth_diagnostics(frame,sessions,expected_last):
         return out
     p=frame.reindex(sessions)[['advances','declines']].apply(pd.to_numeric,errors='coerce')
     p=p.where((p>=0)&(p%1==0))
+    # Do not turn contradictory same-publisher raw counts into trusted
+    # trailing ratios, EMA or C 6/10 reference indicators. Keep raw input intact.
+    exclude=[]
+    for value in excluded_dates:
+        date=pd.Timestamp(value)
+        if date in p.index and date not in exclude:
+            exclude.append(date)
+            p.loc[date,['advances','declines']]=np.nan
+    if exclude:
+        out['excluded_reference_dates']=[str(day.date()) for day in sorted(exclude)]
+        out['status']='PUBLISHER_MISMATCH_REFERENCE_SUPPRESSED'
+        out['revision_warning']='Contradictory same-publisher observations excluded; rolling indicators recomputed with gaps.'
     ratio=breadth_ratio(p.advances,p.declines)
     if ratio.empty:return out
     observed=ratio.dropna()

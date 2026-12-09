@@ -2,12 +2,13 @@ name: MBSS daily research
 on:
   push:
     branches: [main]
-    paths: [pyproject.toml, 'src/mbss/collectors/mcclellan_page.py', 'src/mbss/collectors/vix_recovery.py', 'src/mbss/c_reference_audit.py']
+    paths: [pyproject.toml, 'src/mbss/**', '.github/workflows/daily.yml']
   workflow_dispatch:
   schedule:
     - cron: '17 23 * * 1-5'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: mbss-daily
   cancel-in-progress: false
@@ -27,8 +28,24 @@ jobs:
         id: collect
         continue-on-error: true
         run: mbss collect --input data/normalized --start 1999-01-01 --timeout 10 --aux-breadth
+      - name: Restore prior successful daily observations (revision evidence only)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/mbss-previous
+          PRIOR="$(gh api "repos/$GH_REPO/actions/workflows/daily.yml/runs?status=success&per_page=15" --jq '.workflow_runs[].id' | grep -vx "$GITHUB_RUN_ID" | head -n 1 || true)"
+          if [ -n "$PRIOR" ] && gh run download "$PRIOR" --repo "$GH_REPO" --name "mbss-research-$PRIOR" --dir /tmp/mbss-previous; then
+            if [ -s /tmp/mbss-previous/runs/daily/observations.csv ]; then
+              echo "MBSS_PREVIOUS_RUN_ID=$PRIOR" >> "$GITHUB_ENV"
+              echo "PRIOR_RUN_OBSERVATIONS_AVAILABLE run=$PRIOR"
+            fi
+          else
+            echo "PRIOR_RUN_UNAVAILABLE; report will preserve explicit audit status"
+          fi
       - name: Generate same-run report, including DATA_HOLD
-        run: mbss run --input data/normalized --output runs/daily
+        run: mbss run --input data/normalized --output runs/daily --prior-observations /tmp/mbss-previous/runs/daily/observations.csv
       - name: Research-only Carson C date audit (isolated from MBSS signals)
         continue-on-error: true
         run: |

@@ -75,7 +75,8 @@ def md_table(headers,rows):
     return '\n'.join(['| '+' | '.join(headers)+' |','|'+'|'.join(['---']*len(headers))+'|']+['| '+' | '.join(cell(x) for x in row)+' |' for row in rows])
 
 
-def render(output,assessment,quality,summary,claims,images,manifest,strategy_summary,synthetic=False,external_context=None,wsj_reconciliation=None,publisher_reconciliation=None):
+def render(output,assessment,quality,summary,claims,images,manifest,strategy_summary,synthetic=False,external_context=None,wsj_reconciliation=None,publisher_reconciliation=None,
+           revision_audit=None):
     def pct(v):return f'{v*100:+.2f}%' if v is not None and np.isfinite(v) else '—'
     title='MBSS v0.1.3 — '+('SYNTHETIC TEST ONLY' if synthetic else 'Independent research report')
     status=assessment['SIGNAL_STATUS'];last=assessment['as_of_session'] or 'unknown'
@@ -112,6 +113,16 @@ def render(output,assessment,quality,summary,claims,images,manifest,strategy_sum
             'This checks two public representations from the same publisher; it is not an independent WSJ value or Carson/NDR validation. Stale page, missing XLS, parse failures or mismatches do not produce A/C signals or change SAFE_TO_ACT.',
             '',md_table(['Field','Value'],[(k,v) for k,v in publisher.items() if k not in ('flags',)]),
             '', 'Quality flags: '+', '.join(publisher.get('flags',[]))]
+    revisions=revision_audit or {'status':'NOT_REQUESTED','revisions':[]}
+    lines+=['','## NYSE Breadth prior-run source revisions — REFERENCE_ONLY','',
+            'Prior-run immutable observations are compared at identical session and field, without altering the current raw XLS. A revised source value is not automatically correct; no previous run can certify NYSE composition or NDR events. If page and XLS disagree on the current date, conflicting values are masked from all trailing reference metrics.',
+            '',md_table(['Field','Value'],[(k,v) for k,v in revisions.items()
+                                      if k not in ('revisions','warning')]),
+            '',md_table(['Date','Field','Prior','Current','Delta'],[
+                [x['date'],x['field'],x['prior_value'],x['current_value'],
+                 x['delta_current_minus_prior']] for x in revisions.get('revisions',[])])
+                if revisions.get('revisions') else 'No comparable revisions established; do not equate missing prior snapshot with zero revisions.',
+            '', 'Caution: '+str(revisions.get('warning','Unverified source data.'))]
     wsj=wsj_reconciliation or {'status':'NO_WSJ_REFERENCE','rows':[]}
     lines+=['','## WSJ vs McClellan NYSE count audit — SOURCE_REFERENCE_ONLY','',
             'Explicitly supplied dated WSJ FINAL snapshots are compared with raw McClellan counts only. No WSJ page scraping, no authentication of user-supplied finality, no NDR comparability, no A/C backtest inputs, and no trading eligibility.',

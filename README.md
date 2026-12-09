@@ -142,3 +142,14 @@ WSJ 일별 NYSE 상승·하락 수는 공개 HTML 열람에서 동적 로딩만 
 [연구 절차·원자료 확보 조건](docs/c-three-episode-fieldwork-2026-10-20.md) · [P1 사건 검증 #13](https://github.com/legendrlabs/Market-Breadth-Signal-Screener/issues/13) · [P2 장기 원자료 #14](https://github.com/legendrlabs/Market-Breadth-Signal-Screener/issues/14)
 
 **현 단계는 감사 기능·작업분리 구축이며 세 사건의 새 실측값 확보가 아님.** A/C `DATA_HOLD` · `SAFE_TO_ACT=False` 유지.
+
+## 2026-12-10 — NYSE XLS 사후 수정 및 같은 발행사 불일치 게이트
+
+2026-12-07 NYSE A/D에서 첫 실행 McClellan XLS는 `754/197`을 보고했지만, 같은 시점 McClellan 웹 페이지는 `754/1967`이었다. 다음 실행의 XLS도 `754/1967`으로 변경됐다. 이전 보고서가 754/(754+197)=79.28%를 정상 참고 관측값처럼 표시했던 것은 잘못이었다.
+
+- **같은 날짜 웹 ↔ XLS 불일치**: `publisher_page_reconciliation.json.status=COUNTS_DIFFER_SAME_PUBLISHER`가 유효하게 확인되면 해당 날짜의 XLS A/D를 참고 지표 계산용 복제 프레임에서만 결측 처리한다. 원시 CSV, `observations.csv`, 원본 웹 스냅샷, 정수 차이, 원천 SHA256은 보존한다. 최신일 충돌 시 상승 참여율·ZBT EMA10·6/10 강세 확산일 수는 **null/미검증**이고, 이전 값으로 채우지 않는다.
+- **이전 실행과 비교**: `mbss run --prior-observations /path/to/prior/runs/daily/observations.csv`로 이전 run의 실제 A/D 수치와 현재 XLS의 동일 날짜·같은 필드를 비교한다. `breadth_revision_audit.json`과 `latest.md`에 수정된 날짜·필드·이전 값·현재 값·차이를 기록한다. 이전 ZIP이 없으면 `PRIOR_RUN_UNAVAILABLE`을 명시하며, 변경 0건이라고 주장하지 않는다.
+- **정기 GitHub Actions**: 직전 성공 실행의 기존 artifact에서 `observations.csv`만 취득하여 비교한다. 해당 자료를 확보할 수 없으면 일일 시장보고는 계속하지만 감사 공백을 명시한다. 제공자 데이터 라이선스를 검증하지 못한 원시 XLS/HTML 바이너리는 저장소·공개 artifact에 추가 재배포하지 않는다.
+- **최신 빈티지의 수정값도 자동 승인 아님**: 같은 발행사 일치 및 빈티지 수정을 서로 독립적인 진위 검증으로 계산하지 않는다. 수정 원인은 사후 정정·중간값·파서 가능성을 남겨 둔다. Carson/NDR 등가성, A/C 신호 및 전술 매매 승인 여부는 여전히 `DATA_HOLD`/`SAFE_TO_ACT=False`.
+
+[수정 발생 근거](https://github.com/legendrlabs/Market-Breadth-Signal-Screener/actions/runs/48017238924) · [수정 후 수집](https://github.com/legendrlabs/Market-Breadth-Signal-Screener/actions/runs/48253948374)
