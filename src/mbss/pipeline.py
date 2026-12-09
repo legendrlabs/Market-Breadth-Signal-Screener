@@ -18,6 +18,7 @@ from mbss.collectors.quality import validate_dataset,reason_codes,breadth_diagno
 from mbss.collectors.context import external_context
 from mbss.collectors.wsj_audit import audit_wsj_reference
 from mbss.collectors.mcclellan_page import audit_publisher_page
+from mbss.collectors.revisions import audit_breadth_revision
 from mbss.collectors.auxiliary import load_auxiliary
 from mbss.indicators.core import breadth_ratio,ema
 from mbss.signals.core import zbt_events,rally_events,expansion_events,election_events,all_combinations
@@ -85,7 +86,8 @@ def observations(frames,metadata,quality):
 
 
 def run(input_dir,output_dir,as_of=None,start='2000-01-01',seed=42,cost_bps=0,
-        bootstrap_draws=2000,sessions_override=None,synthetic=False,config=None):
+        bootstrap_draws=2000,sessions_override=None,synthetic=False,config=None,
+        prior_observations=None):
     """One immutable run. Synthetic session injection is available only to tests."""
     if sessions_override is not None and not synthetic:raise ValueError('Session override requires synthetic=True; unavailable for actual research')
     if not 0<=cost_bps<10000:raise ValueError('invalid cost_bps')
@@ -124,6 +126,22 @@ def run(input_dir,output_dir,as_of=None,start='2000-01-01',seed=42,cost_bps=0,
             q['future_or_unclosed_rows_excluded']=excluded.get(name,0)
             q['reason_codes']=reason_codes(q['flags'],q['fresh'],q['rows'])
             quality[name]=q
+        # Audit contradictory same-publisher counts *before* computing any
+        # reference indicator or declaring historical breadth inputs usable.
+        publisher_reconciliation=audit_publisher_page(
+            input_dir,frames['breadth'],metadata.get('breadth',{}),sessions,as_of)
+        source_conflict=(publisher_reconciliation['status']=='COUNTS_DIFFER_SAME_PUBLISHER')
+        conflict_dates=[publisher_reconciliation['publisher_date']] if source_conflict else []
+        revision_audit=audit_breadth_revision(
+            prior_observations,frames['breadth'],
+            metadata.get('breadth',{}).get('source'),expected_last,
+            previous_run_id=os.environ.get('MBSS_PREVIOUS_RUN_ID'))
+        if source_conflict or revision_audit['has_revisions']:
+            q=quality['breadth']
+            if source_conflict:q['flags'].append('PUBLISHER_COUNT_MISMATCH_REFERENCE_SUPPRESSED')
+            if revision_audit['has_revisions']:q['flags'].append('HISTORICAL_COUNTS_REVISED')
+            q['history_valid']=False;q['validation_status']='DATA_HOLD'
+            q['reason_codes']=reason_codes(q['flags'],q['fresh'],q['rows'])
         usable={n:f.reindex(sessions) for n,f in frames.items() if quality[n]['history_valid']}
         events=[];sensitivities=[]
         if 'spx' in usable:events+=rally_events(usable['spx'].close)
@@ -187,14 +205,18 @@ def run(input_dir,output_dir,as_of=None,start='2000-01-01',seed=42,cost_bps=0,
         # D is calendar context; the hypothetical D portfolio is a research comparison only.
         assessment=daily_assessment(events,usable,quality,sessions,calendar['valid'],cfg.get('risk'))
         claims=claim_audit(results,synthetic);cases=regime_cases(results)
-        recent_breadth=breadth_diagnostics(frames['breadth'],sessions,expected_last)
+        recent_breadth=breadth_diagnostics(frames['breadth'],sessions,expected_last,
+                                           excluded_dates=conflict_dates)
+        if revision_audit['has_revisions']:
+            recent_breadth['revision_warning']='Prior run counts changed; current indicators recomputed from newest observations, not directly comparable with prior report.'
+            if not source_conflict:recent_breadth['status']='REVISED_SOURCE_REFERENCE_ONLY'
         recent_breadth['source']=metadata.get('breadth',{}).get('source')
         recent_breadth['retrieval_timestamp']=metadata.get('breadth',{}).get('retrieval_timestamp')
         recent_breadth['ndr_comparability_validated']=False
         data_quality={'status':assessment['DATA_QUALITY'],'calendar':calendar,'datasets':quality,
                       'load_errors':load_errors,'synthetic':synthetic,'raw_observations_used_for_trading':False,
-                      'breadth_diagnostics':recent_breadth}
-        publisher_reconciliation=audit_publisher_page(input_dir,frames['breadth'],metadata.get('breadth',{}),sessions,as_of)
+                      'breadth_diagnostics':recent_breadth,
+                      'breadth_revision_audit':revision_audit}
         wsj_reconciliation=audit_wsj_reference(input_dir,frames['breadth'],metadata.get('breadth',{}),sessions,as_of)
         recovery_file=input_dir/'vix_recovery.json'
         if recovery_file.exists():
@@ -220,6 +242,7 @@ def run(input_dir,output_dir,as_of=None,start='2000-01-01',seed=42,cost_bps=0,
                   'requested_start':str(start.date()),'expected_last_session':calendar.get('expected_last'),
                   'seed':seed,'bootstrap_draws':bootstrap_draws,'cost_bps_per_side':cost_bps,'synthetic':synthetic,
                   'configuration':cfg,'python':platform.python_version(),'packages':versions,'git_commit':commit,
+                  'prior_observations_sha256':revision_audit.get('prior_observations_sha256'),
                   'input_sha256':{f.name:digest(f) for f in sorted(input_dir.glob('*')) if f.is_file()},
                   'definitions':{'A':'EMA10 A/(A+D), strict 0.4->0.615 within distance<=10, SMA10 seed, warmup100','B':'3 consecutive daily close gains >=1.5%, first third day','C':'>70% on 6 of 10 sessions, first edge, cooldown10','D':'midterm election next session open, no future elections'},
                   'return_convention':'next-open entry; calendar-month target rolled forward; close exit; no shortened immature horizons',
@@ -236,6 +259,7 @@ def run(input_dir,output_dir,as_of=None,start='2000-01-01',seed=42,cost_bps=0,
         results.to_csv(stage/'backtest_results.csv',index=False)
         dump(stage/'signal_events.json',{'assessment':assessment,'events':[e.record() for e in events],'synthetic':synthetic})
         dump(stage/'publisher_page_reconciliation.json',publisher_reconciliation)
+        dump(stage/'breadth_revision_audit.json',revision_audit)
         if (input_dir/'publisher_page_snapshot.json').exists():
             shutil.copyfile(input_dir/'publisher_page_snapshot.json',stage/'publisher_page_snapshot.json')
         dump(stage/'vix_recovery.json',vix_recovery)
@@ -252,7 +276,8 @@ def run(input_dir,output_dir,as_of=None,start='2000-01-01',seed=42,cost_bps=0,
         observations(frames,metadata,quality).to_csv(stage/'observations.csv',index=False)
         if curves:pd.concat({k:v.equity for k,v in curves.items()},axis=1).to_csv(stage/'strategy_equity.csv',index_label='date')
         images=plots(usable,events,results,curves,cases,synthetic,display_start=start)
-        render(stage,assessment,data_quality,summary,claims,images,manifest,strategy_summary,synthetic,external_context=context,wsj_reconciliation=wsj_reconciliation,publisher_reconciliation=publisher_reconciliation)
+        render(stage,assessment,data_quality,summary,claims,images,manifest,strategy_summary,synthetic,external_context=context,wsj_reconciliation=wsj_reconciliation,publisher_reconciliation=publisher_reconciliation,
+               revision_audit=revision_audit)
         manifest['output_sha256']={f.name:digest(f) for f in sorted(stage.glob('*')) if f.is_file()}
         dump(stage/'run_manifest.json',manifest)
         os.replace(stage,output)
