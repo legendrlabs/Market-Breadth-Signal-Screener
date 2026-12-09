@@ -123,7 +123,7 @@ def render(output,assessment,quality,summary,claims,images,manifest,strategy_sum
                  x['delta_current_minus_prior']] for x in revisions.get('revisions',[])])
                 if revisions.get('revisions') else 'No comparable revisions established; do not equate missing prior snapshot with zero revisions.',
             '', 'Caution: '+str(revisions.get('warning','Unverified source data.'))]
-        wsj=wsj_reconciliation or {'status':'NO_WSJ_REFERENCE','rows':[]}
+    wsj=wsj_reconciliation or {'status':'NO_WSJ_REFERENCE','rows':[]}
     lines+=['','## WSJ vs McClellan NYSE count audit — SOURCE_REFERENCE_ONLY','',
             'Explicitly supplied dated WSJ FINAL snapshots are compared with raw McClellan counts only. No WSJ page scraping, no authentication of user-supplied finality, no NDR comparability, no A/C backtest inputs, and no trading eligibility.',
             '',md_table(['Status','Final rows','Compared','Exact matches','Mismatches','Errors'],
