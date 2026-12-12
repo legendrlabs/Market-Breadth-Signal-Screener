@@ -6,6 +6,7 @@ from mbss.collectors.sources import collect,utc_now
 from mbss.pipeline import run
 from mbss.c_reference_audit import run_c_audit
 from mbss.c_episode_audit import run_episode_audit
+from mbss.mcclellan_research import run_mcclellan_research
 
 
 def main(argv=None):
@@ -28,6 +29,12 @@ def main(argv=None):
     e.add_argument('--comparison-source',default=None,help='Required if comparison CSV supplied')
     e.add_argument('--output',required=True)
     e.add_argument('--as-of',default=None)
+    m = sub.add_parser('research-mcclellan', help='Collect and study McClellan A/C separately from official MBSS signals')
+    m.add_argument('--output', required=True, help='New immutable research directory')
+    m.add_argument('--prior-run', help='Previous research-mcclellan directory for revision and first-seen evidence')
+    m.add_argument('--market-input', help='Local MBSS market inputs for descriptive event studies')
+    m.add_argument('--reference-csv', default='docs/reference/carson-2025-04-25-events-as-printed.csv')
+    m.add_argument('--timeout', type=float, default=8)
     r=sub.add_parser('run',help='Validate local inputs and generate an immutable research report')
     r.add_argument('--input',default='data/normalized');r.add_argument('--output')
     r.add_argument('--as-of',default=None,help='UTC timestamp with timezone; default now')
@@ -35,6 +42,15 @@ def main(argv=None):
     r.add_argument('--start',default=None);r.add_argument('--config',default='config/default.json')
     r.add_argument('--cost-bps',type=float,default=None);r.add_argument('--seed',type=int,default=None)
     args=parser.parse_args(argv)
+    if args.command == 'research-mcclellan':
+        if not 0 < args.timeout < float('inf'):
+            parser.error('--timeout must be finite and positive')
+        result = run_mcclellan_research(args.output, prior_run=args.prior_run,
+                                       market_input=args.market_input, reference_csv=args.reference_csv,
+                                       timeout=args.timeout)
+        print(json.dumps({'output': args.output, 'data_status': result['data_status'],
+                          'signals': result['signals'], 'SAFE_TO_ACT': False}, indent=2))
+        return 2 if result['data_status'] == 'DATA_HOLD' else 0
     if args.command=='audit-c':
         audit=run_c_audit(args.input_csv,args.reference_csv,args.output,args.source,args.as_of or utc_now())
         print(json.dumps({'output':args.output,'status':audit['status'],

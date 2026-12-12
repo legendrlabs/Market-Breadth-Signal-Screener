@@ -153,3 +153,17 @@ WSJ 일별 NYSE 상승·하락 수는 공개 HTML 열람에서 동적 로딩만 
 - **최신 빈티지의 수정값도 자동 승인 아님**: 같은 발행사 일치 및 빈티지 수정을 서로 독립적인 진위 검증으로 계산하지 않는다. 수정 원인은 사후 정정·중간값·파서 가능성을 남겨 둔다. Carson/NDR 등가성, A/C 신호 및 전술 매매 승인 여부는 여전히 `DATA_HOLD`/`SAFE_TO_ACT=False`.
 
 [수정 발생 근거](https://github.com/legendrlabs/Market-Breadth-Signal-Screener/actions/runs/48017238924) · [수정 후 수집](https://github.com/legendrlabs/Market-Breadth-Signal-Screener/actions/runs/48253948374)
+
+## McClellan A/C 연구 실행
+
+`research-mcclellan`은 McClellan의 공개 XLS와 일일 웹 표를 받아 공급원 한정 A/C를 계산합니다. 공식 `collect`·`run`과 독립적으로 실행되며 결과는 `MCCLELLAN_RESEARCH_ONLY`입니다.
+
+```bash
+mbss research-mcclellan --output runs/mcclellan-first --market-input data/normalized
+mbss research-mcclellan --output runs/mcclellan-next --prior-run runs/mcclellan-first --market-input data/normalized
+```
+
+- `research.json`에 원본 SHA-256, 관측일별 최초 수집 시각, 같은 날짜의 웹·XLS 대조, 직전 실행과 겹치는 관측의 수정 내역, XNYS 결측과 A/C 연구 사건일을 기록합니다. 원본과 관측 CSV는 실행 디렉터리에 보존합니다.
+- A는 EMA10에 100거래일 워밍업을 적용합니다. C의 첫 전이를 판정하려면 직전 10거래일 창도 확인할 수 있어야 합니다. 웹·XLS 수치가 충돌한 날짜는 지표 계산에서 결측 처리합니다. 웹 대조가 없으면 최신 XLS의 연구 계산 상태를 별도로 표시합니다.
+- 최신 XLS를 재계산한 사건과 당시 수집한 사건을 별도 집계합니다. 당시 기록은 최신 거래일의 웹·XLS 수치가 일치하고 다음 정규장 개장 전에 수집한 경우에만 추가합니다. 수정이 감지된 실행에서는 당시 기록을 추가하지 않습니다. `--market-input`을 제공하면 1·3·6·12개월 이벤트 성과와 성숙 표본 수를 표시합니다.
+- Carson 인쇄 사건은 독립 계산을 마친 뒤 관측 가능 범위에서 대조합니다. `SAFE_TO_ACT=False`와 `OBSERVE_ONLY`를 유지합니다. 원본 XLS·HTML은 로컬 연구 디렉터리에서 관리합니다. 공급원 간 비교는 이용 조건이 확인된 별도 자료가 필요합니다.

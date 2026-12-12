@@ -26,13 +26,17 @@ def rally_events(close):
     return [Event('B',date) for date,streak in strong_streak(close).items() if streak == 3]
 
 
-def expansion_events(ratio, cooldown=10):
+def expansion_events(ratio, cooldown=10, *, require_prior_window=False):
     out, previous, last = [], False, -10**9
+    prior_window_valid = False
     for i,(date,value) in enumerate(expansion_count(ratio).items()):
-        current = np.isfinite(value) and value >= 6
-        if current and not previous and i-last > cooldown:
+        valid = np.isfinite(value)
+        current = valid and value >= 6
+        if (current and not previous and i-last > cooldown
+                and (not require_prior_window or prior_window_valid)):
             out.append(Event('C',date)); last = i
         previous = current
+        prior_window_valid = valid
     return out
 
 
