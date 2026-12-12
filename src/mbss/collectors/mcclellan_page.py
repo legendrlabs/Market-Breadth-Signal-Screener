@@ -102,7 +102,7 @@ def collect_publisher_page(destination, raw_dir, timeout=8, opener=None):
     return attempt
 
 
-def audit_publisher_page(input_dir, breadth, meta, sessions, as_of):
+def audit_publisher_page(input_dir, breadth, meta, sessions, as_of, *, require_fresh=True):
     """Compare dated publisher-page A/D with XLS if both are present and proven."""
     result = {'status': 'NO_PUBLISHER_PAGE', 'source': PAGE_URL,
               'xls_source': meta.get('source'), 'publisher_date': None,
@@ -154,7 +154,7 @@ def audit_publisher_page(input_dir, breadth, meta, sessions, as_of):
             result['flags'].append('INVALID_PUBLISHED_DIFFERENCE')
     if not isinstance(s.get('raw_sha256'), str) or not re.fullmatch('[0-9a-f]{64}', s['raw_sha256']):
         result['flags'].append('RAW_HASH_MISSING')
-    if date is not None and date != sessions[-1]:
+    if require_fresh and date is not None and date != sessions[-1]:
         result['flags'].append('PUBLISHER_PAGE_STALE')
     if meta.get('source') != XLS_URL:
         result['flags'].append('MCCLELLAN_XLS_SOURCE_NOT_CONFIRMED')
