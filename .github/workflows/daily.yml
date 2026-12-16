@@ -2,7 +2,7 @@ name: MBSS daily research
 on:
   push:
     branches: [main]
-    paths: [pyproject.toml, 'src/mbss/**', '.github/workflows/daily.yml']
+    paths: [pyproject.toml, 'src/mbss/**', '.github/workflows/daily.yml', 'config/run-request.json']
   workflow_dispatch:
   schedule:
     - cron: '17 23 * * 1-5'
