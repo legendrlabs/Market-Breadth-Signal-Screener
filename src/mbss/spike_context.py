@@ -384,8 +384,9 @@ def export_context(run_dir, output, *, artifact_id, artifact_created_at):
     # SPY holdings are an explicitly non-official proxy; no value is accepted from a DATA_HOLD snapshot.
     aux_status = auxiliary.get("status")
     aux_coverage = auxiliary.get("coverage")
-    aux_ok = (aux_status not in (None, "DATA_HOLD") and _finite(aux_coverage) and float(aux_coverage) >= .95
-              and auxiliary.get("observation_date") == session)
+    aux_ok = (aux_status == "REFERENCE_ONLY_PROXY" and auxiliary.get("eligible_for_signal") is False
+              and auxiliary.get("freshness") == "CURRENT" and _finite(aux_coverage)
+              and float(aux_coverage) >= .95 and auxiliary.get("observation_date") == session)
     for key, out_name in (("advancing_share_all", "spy_holdings_advancing_share_all"),
                           ("advancing_share_active", "spy_holdings_advancing_share_active")):
         val = auxiliary.get(key) if aux_ok else None
