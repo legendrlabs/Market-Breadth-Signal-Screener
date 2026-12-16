@@ -229,5 +229,26 @@ class SpikeContextExportTests(unittest.TestCase):
             self.assertIsNone(snap["metrics"]["breadth_change_10d"]["value"])
 
 
+    def test_unvalidated_spx_calendar_suppresses_session_dependent_metrics(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "run"
+            make_artifact(root)
+            quality = json.loads((root / "data_quality.json").read_text(encoding="utf8"))
+            quality["datasets"]["spx"]["history_valid"] = False
+            quality["datasets"]["spx"]["validation_status"] = "DATA_HOLD"
+            quality["datasets"]["spx"]["flags"] = ["CALENDAR_SOURCE_NOT_VALID"]
+            _write_json(root / "data_quality.json", quality)
+            manifest = json.loads((root / "run_manifest.json").read_text(encoding="utf8"))
+            manifest["output_sha256"]["data_quality.json"] = _hash(root / "data_quality.json")
+            _write_json(root / "run_manifest.json", manifest)
+            doc = export_context(root, Path(tmp) / "out.json", artifact_id=987654321,
+                                 artifact_created_at=ARTIFACT_CREATED)
+            metrics = doc["snapshots"][0]["metrics"]
+            self.assertIsNone(metrics["breadth_ratio"]["value"])
+            self.assertIn("SPX_CALENDAR_NOT_VALIDATED", metrics["breadth_ratio"]["flags"])
+            self.assertIsNone(metrics["spx_return_1d"]["value"])
+            self.assertIsNotNone(metrics["vix"]["value"])
+
+
 if __name__ == "__main__":
     unittest.main()
