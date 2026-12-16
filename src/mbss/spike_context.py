@@ -213,7 +213,8 @@ def _breadth_metrics(observations, quality, publisher, revision, sessions, sessi
         idx = sessions.index(session)
         for lookback, name in ((5, "breadth_change_5d"), (10, "breadth_change_10d")):
             dates = sessions[idx - lookback:idx + 1] if idx >= lookback else []
-            if (dates and all(_finite(ratio.get(day)) for day in dates)\n                    and _window_has_one_source(a_rows, dates) and _window_has_one_source(d_rows, dates)):
+            if (dates and all(_finite(ratio.get(day)) for day in dates)
+                    and _window_has_one_source(a_rows, dates) and _window_has_one_source(d_rows, dates)):
                 metrics[name] = _metric(float(ratio.loc[dates[-1]] - ratio.loc[dates[0]]), breadth_status,
                                         source=source, session=session.date().isoformat(),
                                         retrieved=retrieved, flags=flags, unit="percentage_points")
@@ -222,7 +223,10 @@ def _breadth_metrics(observations, quality, publisher, revision, sessions, sessi
                                         retrieved=retrieved, flags=flags + ["INCOMPLETE_BREADTH_WINDOW"],
                                         unit="percentage_points")
         ema10 = ema(ratio, span=10, warmup=100, seed="sma")
-        if _finite(ema10.get(session)):
+        ema_window = sessions[max(0, sessions.index(session) - 99):sessions.index(session) + 1]
+        if (len(ema_window) == 100 and all(_finite(ratio.get(day)) for day in ema_window)
+                and _window_has_one_source(a_rows, ema_window) and _window_has_one_source(d_rows, ema_window)
+                and _finite(ema10.get(session))):
             metrics["breadth_ema10"] = _metric(float(ema10.loc[session]), breadth_status, source=source,
                                                 session=session.date().isoformat(), retrieved=retrieved,
                                                 flags=flags, unit="share")
@@ -300,6 +304,9 @@ def export_context(run_dir, output, *, artifact_id, artifact_created_at):
                         "original_value", "adjusted_value", "freshness", "validation_status"}
     if not required_columns.issubset(observations.columns):
         raise ExportError("observations.csv is missing required columns")
+    for stamp in observations["retrieval_timestamp"].dropna().unique():
+        if _utc(str(stamp), "observations.csv retrieval_timestamp") > artifact_time:
+            raise ExportError("artifact_created_at precedes an observation retrieval timestamp")
 
     session_ts = pd.Timestamp(session_day)
     spx_q = (quality.get("datasets") or {}).get("spx", {})
