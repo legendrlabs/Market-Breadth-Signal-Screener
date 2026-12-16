@@ -1,0 +1,5 @@
+{
+  "request_id": "2026-12-16-plugin-trigger-1",
+  "reason": "Trigger MBSS daily research from the GitHub plugin; config/run-request.json is kept for the future workflow-path trigger",
+  "canonical_request_file": "config/run-request.json"
+}
