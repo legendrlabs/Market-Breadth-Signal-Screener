@@ -344,7 +344,9 @@ def export_context(run_dir, output, *, artifact_id, artifact_created_at):
         name = f"vix_change_{lookback}d_points"
         value = None
         flags = ["VIX_NOT_CURRENT_OR_VALID"]
-        if vix_ok and sessions and session_ts in sessions:
+        if not sessions:
+            flags = ["SESSION_CALENDAR_NOT_VALIDATED"]
+        elif vix_ok and session_ts in sessions:
             idx = sessions.index(session_ts)
             if idx >= lookback:
                 dates = sessions[idx - lookback:idx + 1]
@@ -368,7 +370,12 @@ def export_context(run_dir, output, *, artifact_id, artifact_created_at):
         source = rows.loc[session_ts].get("source") if session_ts in rows.index else q.get("source")
         retrieved = rows.loc[session_ts].get("retrieval_timestamp") if session_ts in rows.index else q.get("retrieval_timestamp")
         for lookback in (1, 5, 20):
-            value, flags = _price_return(series, rows, sessions, session_ts, lookback) if ok and sessions else (None, ["DATASET_NOT_CURRENT_OR_VALID"])
+            if not sessions:
+                value, flags = None, ["SESSION_CALENDAR_NOT_VALIDATED"]
+            elif not ok:
+                value, flags = None, ["DATASET_NOT_CURRENT_OR_VALID"]
+            else:
+                value, flags = _price_return(series, rows, sessions, session_ts, lookback)
             metrics[f"{prefix}_return_{lookback}d"] = _metric(
                 value, "PASSED_RESEARCH" if value is not None else "DATA_HOLD",
                 source=source, session=session, retrieved=retrieved, flags=flags, unit="return_fraction"
