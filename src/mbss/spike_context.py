@@ -427,6 +427,9 @@ def export_context(run_dir, output, *, artifact_id, artifact_created_at):
             "breadth_flags": (quality.get("datasets") or {}).get("breadth", {}).get("flags") or [],
             "vix_validation_status": vix_q.get("validation_status"),
             "spx_validation_status": spx_q.get("validation_status"),
+            "qqq_validation_status": (quality.get("datasets") or {}).get("qqq", {}).get("validation_status"),
+            "spy_proxy_status": auxiliary.get("status"),
+            "spy_proxy_flags": auxiliary.get("flags") or [],
             "safe_to_act": False,
         },
     }
