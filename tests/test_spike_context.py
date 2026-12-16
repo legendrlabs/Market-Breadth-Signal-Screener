@@ -250,5 +250,28 @@ class SpikeContextExportTests(unittest.TestCase):
             self.assertIsNotNone(metrics["vix"]["value"])
 
 
+    def test_spy_proxy_requires_current_full_coverage_and_remains_reference_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "run"
+            session = make_artifact(root)
+            aux = json.loads((root / "auxiliary_breadth.json").read_text(encoding="utf8"))
+            aux.update({
+                "status": "REFERENCE_ONLY_PROXY", "eligible_for_signal": False,
+                "freshness": "CURRENT", "coverage": .96, "observation_date": session,
+                "source": "https://example.org/SPY-holdings", "retrieval_timestamp": RETRIEVED,
+                "advancing_share_all": .58, "advancing_share_active": .61,
+            })
+            _write_json(root / "auxiliary_breadth.json", aux)
+            manifest = json.loads((root / "run_manifest.json").read_text(encoding="utf8"))
+            manifest["output_sha256"]["auxiliary_breadth.json"] = _hash(root / "auxiliary_breadth.json")
+            _write_json(root / "run_manifest.json", manifest)
+            doc = export_context(root, Path(tmp) / "out.json", artifact_id=987654321,
+                                 artifact_created_at=ARTIFACT_CREATED)
+            metric = doc["snapshots"][0]["metrics"]["spy_holdings_advancing_share_all"]
+            self.assertAlmostEqual(metric["value"], .58)
+            self.assertEqual(metric["status"], "UNVERIFIED_REFERENCE_ONLY")
+            self.assertFalse(doc["snapshots"][0]["safe_to_act"])
+
+
 if __name__ == "__main__":
     unittest.main()
