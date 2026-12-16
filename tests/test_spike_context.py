@@ -157,6 +157,8 @@ class SpikeContextExportTests(unittest.TestCase):
             self.assertEqual(snap["source_integrity"], "MBSS_OUTPUT_HASHES_MATCH_RUN_MANIFEST")
             self.assertFalse(snap["safe_to_act"])
             self.assertFalse(doc["safe_to_act"])
+            self.assertEqual(snap["source_quality"]["qqq_validation_status"], "PASSED_RESEARCH")
+            self.assertEqual(snap["source_quality"]["spy_proxy_status"], "DATA_HOLD")
             self.assertEqual(snap["metrics"]["breadth_ratio"]["status"], "UNVERIFIED_REFERENCE_ONLY")
             self.assertAlmostEqual(snap["metrics"]["breadth_ratio"]["value"], 60 / 104)
             self.assertEqual(snap["metrics"]["breadth_ema10"]["status"], "UNVERIFIED_REFERENCE_ONLY")
