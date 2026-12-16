@@ -158,7 +158,7 @@ class SpikeContextExportTests(unittest.TestCase):
             self.assertFalse(snap["safe_to_act"])
             self.assertFalse(doc["safe_to_act"])
             self.assertEqual(snap["metrics"]["breadth_ratio"]["status"], "UNVERIFIED_REFERENCE_ONLY")
-            self.assertAlmostEqual(snap["metrics"]["breadth_ratio"]["value"], 60 + 119 % 7 if False else snap["metrics"]["breadth_ratio"]["value"])
+            self.assertAlmostEqual(snap["metrics"]["breadth_ratio"]["value"], 60 / 104)
             self.assertEqual(snap["metrics"]["breadth_ema10"]["status"], "UNVERIFIED_REFERENCE_ONLY")
             self.assertIsNotNone(snap["metrics"]["vix"]["value"])
             self.assertAlmostEqual(snap["metrics"]["spx_return_1d"]["value"], .01)
@@ -190,9 +190,11 @@ class SpikeContextExportTests(unittest.TestCase):
             with self.assertRaisesRegex(ExportError, "precedes run_manifest"):
                 export_context(root, Path(tmp) / "out.json", artifact_id=1,
                                artifact_created_at="2026-12-16T22:59:00Z")
+            root_late = Path(tmp) / "late"
+            make_artifact(root_late, retrieval="2026-12-16T23:00:45Z")
             with self.assertRaisesRegex(ExportError, "retrieval timestamp"):
-                export_context(root, Path(tmp) / "out2.json", artifact_id=1,
-                               artifact_created_at="2026-12-16T22:58:00Z")
+                export_context(root_late, Path(tmp) / "out2.json", artifact_id=1,
+                               artifact_created_at="2026-12-16T23:00:30Z")
 
     def test_tampered_output_is_rejected_against_run_manifest_hash(self):
         with tempfile.TemporaryDirectory() as tmp:
