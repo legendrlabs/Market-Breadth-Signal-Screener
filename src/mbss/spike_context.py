@@ -410,6 +410,7 @@ def export_context(run_dir, output, *, artifact_id, artifact_created_at):
         "source_run_id": run_id,
         "source_run_url": run_url,
         "source_artifact_id": artifact_id,
+        "source_run_created_at": run_created.isoformat().replace("+00:00", "Z"),
         "source_git_commit": manifest["git_commit"],
         "source_sha256": manifest_hash,
         "source_files_sha256": source_files,
