@@ -314,7 +314,7 @@ def export_context(run_dir, output, *, artifact_id, artifact_created_at):
     spx_close = _series(spx_rows, "adjusted_value")
     sessions = [x for x in spx_close.index if x.date() <= session_day]
     sessions = sorted(sessions)
-    if session_ts not in sessions:
+    if not _quality_ok(spx_q, session) or session_ts not in sessions:
         sessions = []
 
     metrics, source_universe_status = _breadth_metrics(
