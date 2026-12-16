@@ -213,7 +213,7 @@ def _breadth_metrics(observations, quality, publisher, revision, sessions, sessi
         idx = sessions.index(session)
         for lookback, name in ((5, "breadth_change_5d"), (10, "breadth_change_10d")):
             dates = sessions[idx - lookback:idx + 1] if idx >= lookback else []
-            if dates and all(_finite(ratio.get(day)) for day in dates):
+            if (dates and all(_finite(ratio.get(day)) for day in dates)\n                    and _window_has_one_source(a_rows, dates) and _window_has_one_source(d_rows, dates)):
                 metrics[name] = _metric(float(ratio.loc[dates[-1]] - ratio.loc[dates[0]]), breadth_status,
                                         source=source, session=session.date().isoformat(),
                                         retrieved=retrieved, flags=flags, unit="percentage_points")
