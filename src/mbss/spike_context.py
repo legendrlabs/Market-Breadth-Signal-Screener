@@ -319,7 +319,11 @@ def export_context(run_dir, output, *, artifact_id, artifact_created_at):
 
     metrics, source_universe_status = _breadth_metrics(
         observations, quality.get("datasets") or {}, publisher, revision, sessions, session_ts
-    ) if sessions else ({}, "UNVERIFIED_REFERENCE_ONLY")
+    )
+    if not sessions:
+        for name in ("breadth_ratio", "ad_ratio", "breadth_change_5d",
+                     "breadth_change_10d", "breadth_ema10"):
+            metrics[name]["flags"] = sorted(set(metrics[name]["flags"] + ["SPX_CALENDAR_NOT_VALIDATED"]))
 
     def add_unavailable(name, unit=None, flags=("NO_VALIDATED_SOURCE_IN_MBSS_V0_1_3",)):
         metrics[name] = _metric(None, "NOT_AVAILABLE", session=session, flags=flags, unit=unit)
