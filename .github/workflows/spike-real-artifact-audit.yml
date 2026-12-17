@@ -29,15 +29,16 @@ jobs:
           set -euo pipefail
           mkdir -p "$SOURCE_DIR" "$OUTPUT_DIR"
           gh api "repos/$GH_REPO/actions/artifacts/$ARTIFACT_ID" > "$OUTPUT_DIR/artifact-api.json"
-          python - <<'PY' >> "$GITHUB_ENV"
+          PIT_ARTIFACT_CREATED_AT="$(python - <<'PY'
           import json, os
           from pathlib import Path
           a=json.loads((Path(os.environ["OUTPUT_DIR"])/"artifact-api.json").read_text())
           assert a["id"]==int(os.environ["ARTIFACT_ID"])
           assert a["workflow_run"]["id"]==int(os.environ["MBSS_RUN_ID"])
           assert a["expired"] is False
-          print("PIT_ARTIFACT_CREATED_AT="+a["created_at"])
+          print(a["created_at"])
           PY
+          )"
           gh run download "$MBSS_RUN_ID" --repo "$GH_REPO" \
             --name "mbss-research-$MBSS_RUN_ID" --dir "$SOURCE_DIR"
           python -m mbss.spike_context \
