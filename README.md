@@ -39,6 +39,12 @@ mbss run --start 1974-01-01 --cost-bps 5 --output runs/long-history-costs
 
 출력 실행 폴더에는 `latest.md`, 독립 실행 HTML인 `latest.html`, `signals.csv`, `backtest_results.csv`, `signal_events.json`, `data_quality.json`, `run_manifest.json`을 저장합니다. 보조 파일에는 원관측/조정값 감사표, 신호 정의 민감도, 국면별 사례, 통계 요약, 무작위 진입 기준, SPY 전략별 일별 자산곡선과 거래가 포함됩니다. 데이터가 없을 때는 빈 CSV에 헤더를 보존하고 그래프에 DATA_HOLD를 표시합니다.
 
+## SSM Spike Anatomy 연구 연계 (선택형)
+
+최신 MBSS Actions artifact에서 **실제 artifact 생성시각과 파일 해시를 검증한 단일 PIT 시장환경 스냅샷**을 내보낼 수 있습니다. NYSE breadth, VIX, SPX/QQQ 추세, SPY 보유종목 대용치, A/B/C/D 상태를 필드별 품질과 함께 분리합니다. 원시 A/D 수·가격 수준은 내보내지 않으며, A/C DATA_HOLD와 `SAFE_TO_ACT=False`는 유지합니다.
+
+실행 방법, 입력 파일, artifact `created_at` 사용 규칙, 지표 정의 및 미구현 범위는 [docs/spike-context-export.md](docs/spike-context-export.md)를 참조합니다. 이 기능은 자동 저장소 간 전송이나 스캘핑 수익률 계산을 수행하지 않습니다.
+
 ## 신호와 성과
 
 | 신호 | 구현 정의 | 처리 |
