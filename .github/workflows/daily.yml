@@ -14,6 +14,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   report:
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -69,3 +72,46 @@ jobs:
             runs/c-audit/
             data/normalized/collection_attempts.json
           retention-days: 14
+
+  publish:
+    needs: report
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: mbss-research-${{ github.run_id }}
+          path: /tmp/mbss-artifact
+      - name: Publish latest report files to reports branch
+        run: |
+          set -euo pipefail
+          src=/tmp/mbss-artifact/runs/daily
+          for f in latest.md signal_events.json run_manifest.json; do
+            test -s "$src/$f"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin reports >/dev/null 2>&1; then
+            git fetch origin reports
+            git checkout -B reports origin/reports
+          else
+            git checkout --orphan reports
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          rm -rf latest
+          mkdir -p latest
+          cp "$src/latest.md" "$src/signal_events.json" "$src/run_manifest.json" latest/
+          git add latest
+          if git diff --cached --quiet; then
+            echo "Reports branch already up to date"
+            exit 0
+          fi
+          git commit -m "Publish MBSS daily report (run ${{ github.run_id }})"
+          git push origin reports
