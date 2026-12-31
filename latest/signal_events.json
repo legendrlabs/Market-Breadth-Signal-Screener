@@ -1,0 +1,187 @@
+{
+  "assessment": {
+    "SIGNAL_STATUS": "DATA_HOLD",
+    "SIGNAL_DATE": "2026-11-03",
+    "DATA_QUALITY": "DATA_HOLD",
+    "SAFE_TO_ACT": false,
+    "CONFIDENCE": "LOW_RESEARCH_ONLY",
+    "RISK_FLAGS": [
+      "RESEARCH_VALIDATION_PENDING",
+      "RISK_BUDGET_NOT_APPROVED",
+      "BELOW_SMA200",
+      "BREADTH_UNAVAILABLE"
+    ],
+    "DATA_HOLD_REASONS": [
+      "VALIDATION_FAILED"
+    ],
+    "RECOMMENDED_ACTION": "OBSERVE_ONLY",
+    "REASON": "Historical replication incomplete; no trading/allocation authorization encoded",
+    "as_of_session": "2026-12-30",
+    "signals": {
+      "A": {
+        "SIGNAL_STATUS": "DATA_HOLD",
+        "SIGNAL_DATE": null,
+        "LAST_SIGNAL_DATE": null,
+        "LAST_SIGNAL_STATUS": null,
+        "SEASONALITY_STATUS": null,
+        "DATA_HOLD_REASONS": [
+          "VALIDATION_FAILED"
+        ],
+        "DATA_QUALITY": "DATA_HOLD",
+        "SAFE_TO_ACT": false,
+        "CONFIDENCE": "LOW_RESEARCH_ONLY",
+        "RISK_FLAGS": [
+          "RESEARCH_VALIDATION_PENDING",
+          "RISK_BUDGET_NOT_APPROVED",
+          "BELOW_SMA200",
+          "BREADTH_UNAVAILABLE"
+        ],
+        "RECOMMENDED_ACTION": "OBSERVE_ONLY",
+        "REASON": "v0.1.3 statistics and risk budget not independently validated; no automatic allocation"
+      },
+      "B": {
+        "SIGNAL_STATUS": "NO_SIGNAL",
+        "SIGNAL_DATE": null,
+        "LAST_SIGNAL_DATE": "2025-04-24",
+        "LAST_SIGNAL_STATUS": "EXPIRED",
+        "SEASONALITY_STATUS": null,
+        "DATA_HOLD_REASONS": [],
+        "DATA_QUALITY": "PASSED_RESEARCH",
+        "SAFE_TO_ACT": false,
+        "CONFIDENCE": "LOW_RESEARCH_ONLY",
+        "RISK_FLAGS": [
+          "RESEARCH_VALIDATION_PENDING",
+          "RISK_BUDGET_NOT_APPROVED",
+          "BELOW_SMA200",
+          "BREADTH_UNAVAILABLE"
+        ],
+        "RECOMMENDED_ACTION": "OBSERVE_ONLY",
+        "REASON": "v0.1.3 statistics and risk budget not independently validated; no automatic allocation"
+      },
+      "C": {
+        "SIGNAL_STATUS": "DATA_HOLD",
+        "SIGNAL_DATE": null,
+        "LAST_SIGNAL_DATE": null,
+        "LAST_SIGNAL_STATUS": null,
+        "SEASONALITY_STATUS": null,
+        "DATA_HOLD_REASONS": [
+          "VALIDATION_FAILED"
+        ],
+        "DATA_QUALITY": "DATA_HOLD",
+        "SAFE_TO_ACT": false,
+        "CONFIDENCE": "LOW_RESEARCH_ONLY",
+        "RISK_FLAGS": [
+          "RESEARCH_VALIDATION_PENDING",
+          "RISK_BUDGET_NOT_APPROVED",
+          "BELOW_SMA200",
+          "BREADTH_UNAVAILABLE"
+        ],
+        "RECOMMENDED_ACTION": "OBSERVE_ONLY",
+        "REASON": "v0.1.3 statistics and risk budget not independently validated; no automatic allocation"
+      },
+      "D": {
+        "SIGNAL_STATUS": "HISTORICAL_SIGNAL",
+        "SIGNAL_DATE": "2026-11-03",
+        "LAST_SIGNAL_DATE": "2026-11-03",
+        "LAST_SIGNAL_STATUS": "HISTORICAL_SIGNAL",
+        "SEASONALITY_STATUS": "ACTIVE",
+        "DATA_HOLD_REASONS": [],
+        "DATA_QUALITY": "PASSED_RESEARCH",
+        "SAFE_TO_ACT": false,
+        "CONFIDENCE": "LOW_RESEARCH_ONLY",
+        "RISK_FLAGS": [
+          "RESEARCH_VALIDATION_PENDING",
+          "RISK_BUDGET_NOT_APPROVED",
+          "BELOW_SMA200",
+          "BREADTH_UNAVAILABLE"
+        ],
+        "RECOMMENDED_ACTION": "OBSERVE_ONLY",
+        "REASON": "v0.1.3 statistics and risk budget not independently validated; no automatic allocation"
+      }
+    },
+    "metrics": {
+      "spx_close": 7331.43994140625,
+      "strong_rally_streak": 0,
+      "spx_sma200": 7402.029165039063,
+      "spx_vs_sma200": -0.009536469265240988,
+      "spx_drawdown_252": -0.062347434164967575,
+      "vix_close": 16.82,
+      "vix_change_5_sessions": -0.03054755043227675
+    }
+  },
+  "events": [
+    {
+      "signal": "B",
+      "signal_date": "2002-08-08",
+      "components": [],
+      "definition": "primary"
+    },
+    {
+      "signal": "D",
+      "signal_date": "2002-11-05",
+      "components": [],
+      "definition": "primary"
+    },
+    {
+      "signal": "D",
+      "signal_date": "2006-11-07",
+      "components": [],
+      "definition": "primary"
+    },
+    {
+      "signal": "D",
+      "signal_date": "2010-11-02",
+      "components": [],
+      "definition": "primary"
+    },
+    {
+      "signal": "B",
+      "signal_date": "2011-10-06",
+      "components": [],
+      "definition": "primary"
+    },
+    {
+      "signal": "D",
+      "signal_date": "2014-11-04",
+      "components": [],
+      "definition": "primary"
+    },
+    {
+      "signal": "B",
+      "signal_date": "2016-02-17",
+      "components": [],
+      "definition": "primary"
+    },
+    {
+      "signal": "D",
+      "signal_date": "2018-11-06",
+      "components": [],
+      "definition": "primary"
+    },
+    {
+      "signal": "B",
+      "signal_date": "2020-11-05",
+      "components": [],
+      "definition": "primary"
+    },
+    {
+      "signal": "D",
+      "signal_date": "2022-11-08",
+      "components": [],
+      "definition": "primary"
+    },
+    {
+      "signal": "B",
+      "signal_date": "2025-04-24",
+      "components": [],
+      "definition": "primary"
+    },
+    {
+      "signal": "D",
+      "signal_date": "2026-11-03",
+      "components": [],
+      "definition": "primary"
+    }
+  ],
+  "synthetic": false
+}

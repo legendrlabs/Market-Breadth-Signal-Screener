@@ -1,0 +1,242 @@
+{
+  "project": "MBSS",
+  "version": "0.1.3",
+  "run_id": "daily",
+  "created_at": "2026-12-31T03:30:18.858639+00:00",
+  "as_of_utc": "2026-12-31T03:30:01.100272+00:00",
+  "requested_start": "2000-01-01",
+  "expected_last_session": "2026-12-30",
+  "seed": 42,
+  "bootstrap_draws": 2000,
+  "cost_bps_per_side": 0,
+  "synthetic": false,
+  "configuration": {
+    "version": "0.1.3",
+    "start": "2000-01-01",
+    "seed": 42,
+    "bootstrap_draws": 2000,
+    "months": [
+      1,
+      3,
+      6,
+      12
+    ],
+    "cost_bps_per_side": 0,
+    "zbt": {
+      "ema_span": 10,
+      "ema_seed": "sma",
+      "warmup_sessions": 100,
+      "inclusive": false,
+      "max_distance": 10
+    },
+    "expansion_cooldown_sessions": 10,
+    "risk": {
+      "vix_high": 30,
+      "vix_five_session_jump": 0.25,
+      "drawdown_alert": -0.15,
+      "post_signal_reversal": -0.05,
+      "observation_sessions": 20
+    },
+    "capital_allocation_enabled": false,
+    "auto_trading_enabled": false
+  },
+  "python": "3.12.16",
+  "packages": {
+    "pandas": "2.3.3",
+    "numpy": "2.6.0",
+    "matplotlib": "3.11.2",
+    "exchange-calendars": "4.13.4",
+    "xlrd": "2.0.2",
+    "openpyxl": "3.1.5"
+  },
+  "git_commit": "212ed8f83fce896725de565f5976764e9127d14c",
+  "prior_observations_sha256": "b62f0430969fae29e1066965a8a36e56b7e557a40219b66c15a4ec4ba4264222",
+  "input_sha256": {
+    "auxiliary_breadth.json": "9d5c357c415570a311d5cc209967564bfaeb97e17137b025d08b83d39f8c844a",
+    "breadth.csv": "db0c156c86c58ed8bac68226f0bca37c51608f305f5e184c48f8aa9a09475537",
+    "collection_attempts.json": "68be2b05a81cfecc50d3801220c1083d3bb9ae0d0f868a25d2730bc0b4974772",
+    "metadata.json": "c11d8df9ca75e7d9c90cca16e4809c8be597c8295326ad1cc85e7a030d80b5a4",
+    "publisher_page_snapshot.json": "7bad0dbe7fb984baeebc93a59298b70029d0bb83b3c8e258620ddb3da2779510",
+    "qqq.csv": "3d47ed80d9df9c882b733f884a8251255d8df475e96d57cf9f0788ac9c800710",
+    "spx.csv": "9f5ea5ca71cc04807553d2b8791371fb34f43ea532d01c599a3945f1b12a47bc",
+    "spy.csv": "f3a6890204b54bfadfa18b036d55bab6995d2fdee0b298f45551a91b2b3d462a",
+    "vix.csv": "56ef6564904821c28820ddf0a588c19566c5cf4818b1b3e5ac88494107b329bb",
+    "vix_recovery.json": "3e6fbdd581f31f164e9ab2242963de4c5374cc45c1f9ee8f6d3bb8ef8a349f53"
+  },
+  "definitions": {
+    "A": "EMA10 A/(A+D), strict 0.4->0.615 within distance<=10, SMA10 seed, warmup100",
+    "B": "3 consecutive daily close gains >=1.5%, first third day",
+    "C": ">70% on 6 of 10 sessions, first edge, cooldown10",
+    "D": "midterm election next session open, no future elections"
+  },
+  "return_convention": "next-open entry; calendar-month target rolled forward; close exit; no shortened immature horizons",
+  "assumptions": {
+    "cash_return": 0,
+    "rf_for_sharpe": 0,
+    "leverage": 1,
+    "position_limit": 1,
+    "dividend_proxy": "Yahoo adjusted OHLC",
+    "allocation_enabled": false
+  },
+  "limitations": [
+    "Original book/NDR archive unverified",
+    "Full published event-date lists unreconciled",
+    "Single-source price revisions possible",
+    "Multiple comparisons; no optimized thresholds",
+    "Calendar library is a third-party schedule, not an official exchange feed"
+  ],
+  "publication": {
+    "github_repository": "https://github.com/legendrlabs/Market-Breadth-Signal-Screener",
+    "release": "NOT_CHECKED",
+    "workflow_run_url": "https://github.com/legendrlabs/Market-Breadth-Signal-Screener/actions/runs/52894102989",
+    "execution_context": "GITHUB_ACTIONS_MATCHING_CHECKOUT"
+  },
+  "source_sha256": {
+    "src/mbss/__init__.py": "b99b3280c5cc291c3eeea856a230239e99bc1853d753ddb15ba5c0f0ee46c056",
+    "src/mbss/analytics/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/mbss/analytics/claims.py": "3c5c40cc7f21217a9c042272665505e175cb7513d582e6e599f8e15dc2b4982a",
+    "src/mbss/analytics/stats.py": "e0b41bd9fb3a1967c26e923cf841e8a9dcbe7edf9b7a3f49be016b9e0a0450e6",
+    "src/mbss/backtest/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/mbss/backtest/events.py": "05ebf42ce4e7b1d0ff6a8b222cf2db26a75ae583a853914731bf39ac2de080c7",
+    "src/mbss/backtest/portfolio.py": "f2d9ae84a3db782dedd31f5734e3a9b63ee21a41de343a8399c92a097213b697",
+    "src/mbss/c_episode_audit.py": "50971df5154beca8a599f320aecb1c0f121c479780eb2b84d10e19cd02358c42",
+    "src/mbss/c_reference_audit.py": "f2ea7cf4ba4a0e1a9559ae80b4bd44ab68e1cca7f27694a248d90c2dfdb598dd",
+    "src/mbss/cli.py": "b4d0279023100f50fbf85c5840b15bb4336d67db6ccfa97a2a93cc412dc5eca1",
+    "src/mbss/collectors/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/mbss/collectors/auxiliary.py": "b98c633bb3e4f59364f31e52f4e678c3e677b77219640a3e9370868b3e122ec6",
+    "src/mbss/collectors/calendar.py": "33006065b409cc901ec8e3dd2a370f96ae28a7605c58879eef5ba94f87b49f8b",
+    "src/mbss/collectors/context.py": "de3ccd8877e13cbaf2c40309e0598d321f2bd606c23a91377c96db9858cfbb0e",
+    "src/mbss/collectors/mcclellan_page.py": "9401b44810a5c05942fe37c7f3d3ffc111d9317a388bfde1d4bf1009cf251fc0",
+    "src/mbss/collectors/quality.py": "098dbd98dab31b363dbcc3acb149f61307aaf2388695af23da7adb1c8888f0f6",
+    "src/mbss/collectors/revisions.py": "2974c87489f12a216be3026c08906ab57aeafc3041d0c0aff46d9c62c5c6a083",
+    "src/mbss/collectors/sources.py": "828324e2b6ec7c04149704f26705f3372254f5f8e5b6fb858a9b093232d04623",
+    "src/mbss/collectors/vix_recovery.py": "5126db4754e18a7b2bc1358b7d1298c5ed8821d0fa44f162630310ee80f7f2d3",
+    "src/mbss/collectors/wsj_audit.py": "b1ba1419c5369643ba2c050d26e744962abd44d4eafd8e05b0d985f4b2c4e79f",
+    "src/mbss/indicators/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/mbss/indicators/core.py": "170d8501073151549d22056dbefc75aa992fe4997d0673e171973652e5924512",
+    "src/mbss/mcclellan_research.py": "bf634bf12efab79a6e529b52f00f046de32b344e40208bab789c3753c11af0b9",
+    "src/mbss/models.py": "cd79ce64237c5d278918b70aa37f3bada54148c14f4f383d94a79ef9c0cbcd97",
+    "src/mbss/pipeline.py": "5ce97c1fea36038cc5ffa47c174b114be0be84a6d19114b9f9d39d36f01ee541",
+    "src/mbss/reports/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/mbss/reports/render.py": "0902edc5bfcfe7570577d867e84358649833be59946ba81b5db8a4a14c142255",
+    "src/mbss/risk/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/mbss/risk/core.py": "fdae217db7afda442f619b92749075a8c5051c47ee74f047278a2e8a34b1e9e0",
+    "src/mbss/signals/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/mbss/signals/core.py": "136e283ee20ad1bc570131d47c936892271db956b12dd9fdcafd4048843592ba"
+  },
+  "git_dirty": false,
+  "collection_attempts": [
+    {
+      "dataset": "spx",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=915148800&period2=1798687775&interval=1d&events=div%2Csplits",
+      "retrieval_timestamp": "2026-12-31T03:29:35.200120+00:00",
+      "status": "DOWNLOADED_NOT_YET_VALIDATED",
+      "rows": 7041,
+      "raw_sha256": "3adcce70585e8ab306ed1abccfce9c568f3bb4c9398398edc0367f67f6411751",
+      "raw_file": "data/raw/20261231T032935199396Z/spx.json",
+      "elapsed_seconds": 0.191
+    },
+    {
+      "dataset": "spy",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=915148800&period2=1798687775&interval=1d&events=div%2Csplits",
+      "retrieval_timestamp": "2026-12-31T03:29:35.200801+00:00",
+      "status": "DOWNLOADED_NOT_YET_VALIDATED",
+      "rows": 7041,
+      "raw_sha256": "e8068a42c6307385ee3a61866c0f7c66eb454675fe66e7d0991eff3a37589c49",
+      "raw_file": "data/raw/20261231T032935199396Z/spy.json",
+      "elapsed_seconds": 0.284
+    },
+    {
+      "dataset": "qqq",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=915148800&period2=1798687775&interval=1d&events=div%2Csplits",
+      "retrieval_timestamp": "2026-12-31T03:29:35.201156+00:00",
+      "status": "DOWNLOADED_NOT_YET_VALIDATED",
+      "rows": 6996,
+      "raw_sha256": "9478ada219a6d64b43824e37df467673c1b7b2b3e0c67beefe0ae5fe6be16a7c",
+      "raw_file": "data/raw/20261231T032935199396Z/qqq.json",
+      "elapsed_seconds": 0.258
+    },
+    {
+      "dataset": "vix",
+      "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+      "retrieval_timestamp": "2026-12-31T03:29:35.201789+00:00",
+      "status": "DOWNLOADED_NOT_YET_VALIDATED",
+      "rows": 9348,
+      "raw_sha256": "c9bfbde629219ac18b683c6476b4830d886d1dbe04f6e2226143b9af9569d8b1",
+      "raw_file": "data/raw/20261231T032935199396Z/vix.csv",
+      "elapsed_seconds": 0.127
+    },
+    {
+      "dataset": "breadth",
+      "source": "https://www.mcoscillator.com/data/osc_data/OSC-DATA.xls",
+      "retrieval_timestamp": "2026-12-31T03:29:35.328483+00:00",
+      "status": "DOWNLOADED_NOT_YET_VALIDATED",
+      "rows": 128,
+      "raw_sha256": "d6caa05fb217fd2cc01675f8d3aa6584c5884e89476383205b8dfe34596fd00a",
+      "raw_file": "data/raw/20261231T032935199396Z/breadth.xls",
+      "parser_notes": {
+        "non_observation_note_rows": 1
+      },
+      "elapsed_seconds": 0.343
+    },
+    {
+      "dataset": "vix_observed_recovery",
+      "source": "https://finance.yahoo.com/quote/%5EVIX/history/",
+      "retrieval_timestamp": "2026-12-31T03:29:35.673402+00:00",
+      "status": "RECOVERED_OBSERVED_YAHOO_CBOE_DISTRIBUTION",
+      "identified_missing_xnys_dates": [
+        "1999-12-31"
+      ],
+      "recovered_dates": [
+        "1999-12-31"
+      ],
+      "raw_sha256": "46fb5e2e871c9f7a4c86154907fd9f99a61446a31fd17e10f5efb2de57ded009"
+    },
+    {
+      "dataset": "mcclellan_publisher_page",
+      "source": "https://www.mcoscillator.com/market_breadth_data/",
+      "retrieval_timestamp": "2026-12-31T03:29:56.281011+00:00",
+      "raw_sha256": "1486ccd6ed6304ca298912cc1b8f7f2201b93090ec69c40e955a63255a1daade",
+      "raw_file": "data/raw/20261231T032935199396Z/mcclellan_publisher_page.html",
+      "status": "DOWNLOADED_REFERENCE_ONLY",
+      "date": "2026-12-30",
+      "advances": 629,
+      "declines": 2073,
+      "difference": -1444
+    },
+    {
+      "dataset": "auxiliary_holdings",
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
+      "raw_file": "data/raw/20261231T032935199396Z/spy-holdings.xlsx",
+      "raw_sha256": "1ef0f397be228d8f785ef4413b84c1f58ab8e8d31ff319f007ea5e89286ddedf",
+      "retrieval_timestamp": "2026-12-31T03:29:56.475965+00:00",
+      "status": "DOWNLOADED_NOT_YET_VALIDATED",
+      "rows": 503
+    }
+  ],
+  "output_sha256": {
+    "auxiliary_breadth.json": "f5983f248fb103b9eb2b8ce4b0c89e2e0611c20353d6d8b215f027441d7c0d50",
+    "auxiliary_snapshot.json": "9d5c357c415570a311d5cc209967564bfaeb97e17137b025d08b83d39f8c844a",
+    "backtest_results.csv": "ae41e9ec45cf08892617c1434b5bc01add32c0110d30e292174105d8dac0398f",
+    "breadth_revision_audit.json": "e4bef492e638b8457dfdad6f3267574c3ca38ad4f54c6beb3c0d58828ec0b6f0",
+    "claim_audit.json": "041e31660924448ce3b12ebb7ef894a24edc5da688888c4d028adb58bb72801d",
+    "data_quality.json": "923d48da19f05d613b07a072908c055a0cd3063e3a2423396d00867a068692a7",
+    "definition_sensitivity.csv": "2bd71460f6462d3cf9dd492ce8074f149e4a5b8a64a5501688745e1dee106702",
+    "external_context.json": "015f192aed0767b4ff87af97f13982156c08a9a2dea26bfe4c020da096b881f2",
+    "latest.html": "7a5b78cfe02ecf3222f30d40e9a11aaf9ddf5e91a8f5ac7be5be72b00f8941ce",
+    "latest.md": "19539ad3a1f66045a0fbb6ee3786408e9b4bae4d9a85e5f12254719505aaae2a",
+    "observations.csv": "2cce3be353fddf98e0d9054b1431d5f5be1beeabd0019f5e6861887431e17cc1",
+    "publisher_page_reconciliation.json": "4140c03a5d8acd0f48be59e800d2603a6a4cb92617d4970faa4672fc12e1d040",
+    "publisher_page_snapshot.json": "7bad0dbe7fb984baeebc93a59298b70029d0bb83b3c8e258620ddb3da2779510",
+    "random_baselines.json": "8c6b33e2d80452b868f98c0d7f5cafb041c5358b50609f2f6c5be3998c744167",
+    "regime_cases.csv": "5319d38188240f120d6e75bb80bb86baa8ae5198aa6eb5b523263053bdf9f945",
+    "signal_events.json": "02d5a62c15fc6c7c83a56f319387e84d1b7f5f30cd2ca3b597117ba4ce95839d",
+    "signals.csv": "f88c90cfe0970117fb384e4542d291179fca62150dbe0106b4608d877d76ab43",
+    "strategy_equity.csv": "30876806c91e1b8ea6c966eba35a9748803ee5a31cc3c95ab6b23bbc6bbe2128",
+    "strategy_summary.json": "bcd3d91a5f257e58cc78bd840089f0bb6c28af1dc885ec46eb38734d1e0230f1",
+    "strategy_trades.json": "4333491c032b14bca7b378550dfca8032fc4508addc6b5eba0b16645500b41da",
+    "summary.json": "2d877581e22f0ad8d6fc8b1fcbbf62f455ecfeb2cf42d578acc77958826a4d35",
+    "vix_recovery.json": "3e6fbdd581f31f164e9ab2242963de4c5374cc45c1f9ee8f6d3bb8ef8a349f53",
+    "wsj_reconciliation.json": "e55389f0e770ffc17cea0f9668eea0c6d223b79d30f42d85206c4182ed40851c"
+  }
+}
