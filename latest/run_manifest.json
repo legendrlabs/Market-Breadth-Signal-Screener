@@ -2,8 +2,8 @@
   "project": "MBSS",
   "version": "0.1.3",
   "run_id": "daily",
-  "created_at": "2026-12-31T03:30:18.858639+00:00",
-  "as_of_utc": "2026-12-31T03:30:01.100272+00:00",
+  "created_at": "2026-12-31T03:42:38.150624+00:00",
+  "as_of_utc": "2026-12-31T03:42:24.869895+00:00",
   "requested_start": "2000-01-01",
   "expected_last_session": "2026-12-30",
   "seed": 42,
@@ -50,18 +50,18 @@
     "openpyxl": "3.1.5"
   },
   "git_commit": "212ed8f83fce896725de565f5976764e9127d14c",
-  "prior_observations_sha256": "b62f0430969fae29e1066965a8a36e56b7e557a40219b66c15a4ec4ba4264222",
+  "prior_observations_sha256": "2cce3be353fddf98e0d9054b1431d5f5be1beeabd0019f5e6861887431e17cc1",
   "input_sha256": {
-    "auxiliary_breadth.json": "9d5c357c415570a311d5cc209967564bfaeb97e17137b025d08b83d39f8c844a",
+    "auxiliary_breadth.json": "7b6356f0807510fb1952ab5a3dd5a9626c4ac42f357667cda68468b581d57cee",
     "breadth.csv": "db0c156c86c58ed8bac68226f0bca37c51608f305f5e184c48f8aa9a09475537",
-    "collection_attempts.json": "68be2b05a81cfecc50d3801220c1083d3bb9ae0d0f868a25d2730bc0b4974772",
-    "metadata.json": "c11d8df9ca75e7d9c90cca16e4809c8be597c8295326ad1cc85e7a030d80b5a4",
-    "publisher_page_snapshot.json": "7bad0dbe7fb984baeebc93a59298b70029d0bb83b3c8e258620ddb3da2779510",
-    "qqq.csv": "3d47ed80d9df9c882b733f884a8251255d8df475e96d57cf9f0788ac9c800710",
+    "collection_attempts.json": "d155a53bb0dc5b3661edb81284327135f8c48dcfe90a48a034a31cc6795ddf04",
+    "metadata.json": "cae9b58daa5581cbf5401a3811a4d83df6dc789ed0195f22d5b9a46bd19c18ff",
+    "publisher_page_snapshot.json": "e48be3d48cd5be347f9ce0a9b8c23af70464c8756e067dc473cf5b0d673c2ead",
+    "qqq.csv": "885abf68912c39b6e0802e52e817cf283d07cc46cd928f348f8bda0705a98041",
     "spx.csv": "9f5ea5ca71cc04807553d2b8791371fb34f43ea532d01c599a3945f1b12a47bc",
-    "spy.csv": "f3a6890204b54bfadfa18b036d55bab6995d2fdee0b298f45551a91b2b3d462a",
+    "spy.csv": "30c412c2d3d184e571c91b0c887ce61eed4d6a129297df8b0fc5f5cde1ec34ab",
     "vix.csv": "56ef6564904821c28820ddf0a588c19566c5cf4818b1b3e5ac88494107b329bb",
-    "vix_recovery.json": "3e6fbdd581f31f164e9ab2242963de4c5374cc45c1f9ee8f6d3bb8ef8a349f53"
+    "vix_recovery.json": "da8e80ce65980c4e9db2c9572c0c867f8575f93a86970c05c6ce3871952e4e53"
   },
   "definitions": {
     "A": "EMA10 A/(A+D), strict 0.4->0.615 within distance<=10, SMA10 seed, warmup100",
@@ -88,7 +88,7 @@
   "publication": {
     "github_repository": "https://github.com/legendrlabs/Market-Breadth-Signal-Screener",
     "release": "NOT_CHECKED",
-    "workflow_run_url": "https://github.com/legendrlabs/Market-Breadth-Signal-Screener/actions/runs/52894102989",
+    "workflow_run_url": "https://github.com/legendrlabs/Market-Breadth-Signal-Screener/actions/runs/52895683046",
     "execution_context": "GITHUB_ACTIONS_MATCHING_CHECKOUT"
   },
   "source_sha256": {
@@ -128,61 +128,61 @@
   "collection_attempts": [
     {
       "dataset": "spx",
-      "source": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=915148800&period2=1798687775&interval=1d&events=div%2Csplits",
-      "retrieval_timestamp": "2026-12-31T03:29:35.200120+00:00",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=915148800&period2=1798688520&interval=1d&events=div%2Csplits",
+      "retrieval_timestamp": "2026-12-31T03:42:00.417691+00:00",
       "status": "DOWNLOADED_NOT_YET_VALIDATED",
       "rows": 7041,
-      "raw_sha256": "3adcce70585e8ab306ed1abccfce9c568f3bb4c9398398edc0367f67f6411751",
-      "raw_file": "data/raw/20261231T032935199396Z/spx.json",
-      "elapsed_seconds": 0.191
+      "raw_sha256": "1eeab8350e402f520743eb73e4566f998735bd5721e6616921fb563e1a65bca5",
+      "raw_file": "data/raw/20261231T034200417211Z/spx.json",
+      "elapsed_seconds": 0.626
     },
     {
       "dataset": "spy",
-      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=915148800&period2=1798687775&interval=1d&events=div%2Csplits",
-      "retrieval_timestamp": "2026-12-31T03:29:35.200801+00:00",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=915148800&period2=1798688520&interval=1d&events=div%2Csplits",
+      "retrieval_timestamp": "2026-12-31T03:42:00.418325+00:00",
       "status": "DOWNLOADED_NOT_YET_VALIDATED",
       "rows": 7041,
-      "raw_sha256": "e8068a42c6307385ee3a61866c0f7c66eb454675fe66e7d0991eff3a37589c49",
-      "raw_file": "data/raw/20261231T032935199396Z/spy.json",
-      "elapsed_seconds": 0.284
+      "raw_sha256": "d25e0a5cb5a9227799d32fc144bf0a526239c18168ba35c73dd37ad21b53f7d8",
+      "raw_file": "data/raw/20261231T034200417211Z/spy.json",
+      "elapsed_seconds": 0.624
     },
     {
       "dataset": "qqq",
-      "source": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=915148800&period2=1798687775&interval=1d&events=div%2Csplits",
-      "retrieval_timestamp": "2026-12-31T03:29:35.201156+00:00",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=915148800&period2=1798688520&interval=1d&events=div%2Csplits",
+      "retrieval_timestamp": "2026-12-31T03:42:00.418681+00:00",
       "status": "DOWNLOADED_NOT_YET_VALIDATED",
       "rows": 6996,
-      "raw_sha256": "9478ada219a6d64b43824e37df467673c1b7b2b3e0c67beefe0ae5fe6be16a7c",
-      "raw_file": "data/raw/20261231T032935199396Z/qqq.json",
-      "elapsed_seconds": 0.258
+      "raw_sha256": "bfeaae4db5bf8a2db4daffcc8e623d25204a1f8e3dc3c18deabec4550c00e22e",
+      "raw_file": "data/raw/20261231T034200417211Z/qqq.json",
+      "elapsed_seconds": 0.618
     },
     {
       "dataset": "vix",
       "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
-      "retrieval_timestamp": "2026-12-31T03:29:35.201789+00:00",
+      "retrieval_timestamp": "2026-12-31T03:42:00.419040+00:00",
       "status": "DOWNLOADED_NOT_YET_VALIDATED",
       "rows": 9348,
       "raw_sha256": "c9bfbde629219ac18b683c6476b4830d886d1dbe04f6e2226143b9af9569d8b1",
-      "raw_file": "data/raw/20261231T032935199396Z/vix.csv",
-      "elapsed_seconds": 0.127
+      "raw_file": "data/raw/20261231T034200417211Z/vix.csv",
+      "elapsed_seconds": 0.239
     },
     {
       "dataset": "breadth",
       "source": "https://www.mcoscillator.com/data/osc_data/OSC-DATA.xls",
-      "retrieval_timestamp": "2026-12-31T03:29:35.328483+00:00",
+      "retrieval_timestamp": "2026-12-31T03:42:00.658792+00:00",
       "status": "DOWNLOADED_NOT_YET_VALIDATED",
       "rows": 128,
       "raw_sha256": "d6caa05fb217fd2cc01675f8d3aa6584c5884e89476383205b8dfe34596fd00a",
-      "raw_file": "data/raw/20261231T032935199396Z/breadth.xls",
+      "raw_file": "data/raw/20261231T034200417211Z/breadth.xls",
       "parser_notes": {
         "non_observation_note_rows": 1
       },
-      "elapsed_seconds": 0.343
+      "elapsed_seconds": 0.208
     },
     {
       "dataset": "vix_observed_recovery",
       "source": "https://finance.yahoo.com/quote/%5EVIX/history/",
-      "retrieval_timestamp": "2026-12-31T03:29:35.673402+00:00",
+      "retrieval_timestamp": "2026-12-31T03:42:01.143609+00:00",
       "status": "RECOVERED_OBSERVED_YAHOO_CBOE_DISTRIBUTION",
       "identified_missing_xnys_dates": [
         "1999-12-31"
@@ -190,14 +190,14 @@
       "recovered_dates": [
         "1999-12-31"
       ],
-      "raw_sha256": "46fb5e2e871c9f7a4c86154907fd9f99a61446a31fd17e10f5efb2de57ded009"
+      "raw_sha256": "bd27bf1e08a6bdd03138ec14f56ac0d666831f513a656166b38dd27a60da3b97"
     },
     {
       "dataset": "mcclellan_publisher_page",
       "source": "https://www.mcoscillator.com/market_breadth_data/",
-      "retrieval_timestamp": "2026-12-31T03:29:56.281011+00:00",
-      "raw_sha256": "1486ccd6ed6304ca298912cc1b8f7f2201b93090ec69c40e955a63255a1daade",
-      "raw_file": "data/raw/20261231T032935199396Z/mcclellan_publisher_page.html",
+      "retrieval_timestamp": "2026-12-31T03:42:21.844031+00:00",
+      "raw_sha256": "e2a93d34aa7d0772afa79c760ae2f8cc4180bb6825511619bc95d2e05776d128",
+      "raw_file": "data/raw/20261231T034200417211Z/mcclellan_publisher_page.html",
       "status": "DOWNLOADED_REFERENCE_ONLY",
       "date": "2026-12-30",
       "advances": 629,
@@ -207,36 +207,36 @@
     {
       "dataset": "auxiliary_holdings",
       "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
-      "raw_file": "data/raw/20261231T032935199396Z/spy-holdings.xlsx",
+      "raw_file": "data/raw/20261231T034200417211Z/spy-holdings.xlsx",
       "raw_sha256": "1ef0f397be228d8f785ef4413b84c1f58ab8e8d31ff319f007ea5e89286ddedf",
-      "retrieval_timestamp": "2026-12-31T03:29:56.475965+00:00",
+      "retrieval_timestamp": "2026-12-31T03:42:22.525116+00:00",
       "status": "DOWNLOADED_NOT_YET_VALIDATED",
       "rows": 503
     }
   ],
   "output_sha256": {
-    "auxiliary_breadth.json": "f5983f248fb103b9eb2b8ce4b0c89e2e0611c20353d6d8b215f027441d7c0d50",
-    "auxiliary_snapshot.json": "9d5c357c415570a311d5cc209967564bfaeb97e17137b025d08b83d39f8c844a",
-    "backtest_results.csv": "ae41e9ec45cf08892617c1434b5bc01add32c0110d30e292174105d8dac0398f",
-    "breadth_revision_audit.json": "e4bef492e638b8457dfdad6f3267574c3ca38ad4f54c6beb3c0d58828ec0b6f0",
+    "auxiliary_breadth.json": "c4f420426bcd214d9d2af237380a7375f3f15623e3a32b41e90490a7eed79274",
+    "auxiliary_snapshot.json": "7b6356f0807510fb1952ab5a3dd5a9626c4ac42f357667cda68468b581d57cee",
+    "backtest_results.csv": "d0406164a73a7227fe31b34afd739c61c08003673ee587aa125ccbd9f081dca6",
+    "breadth_revision_audit.json": "2b4fce0eee2dbd1a18189072115a1fd559155e6a3bf82762ed503ab58ef82a43",
     "claim_audit.json": "041e31660924448ce3b12ebb7ef894a24edc5da688888c4d028adb58bb72801d",
-    "data_quality.json": "923d48da19f05d613b07a072908c055a0cd3063e3a2423396d00867a068692a7",
+    "data_quality.json": "9b8d1db60b9dd39176287baaa9b2b695bd50be1bedc7cca64c7025949d993f6b",
     "definition_sensitivity.csv": "2bd71460f6462d3cf9dd492ce8074f149e4a5b8a64a5501688745e1dee106702",
     "external_context.json": "015f192aed0767b4ff87af97f13982156c08a9a2dea26bfe4c020da096b881f2",
-    "latest.html": "7a5b78cfe02ecf3222f30d40e9a11aaf9ddf5e91a8f5ac7be5be72b00f8941ce",
-    "latest.md": "19539ad3a1f66045a0fbb6ee3786408e9b4bae4d9a85e5f12254719505aaae2a",
-    "observations.csv": "2cce3be353fddf98e0d9054b1431d5f5be1beeabd0019f5e6861887431e17cc1",
-    "publisher_page_reconciliation.json": "4140c03a5d8acd0f48be59e800d2603a6a4cb92617d4970faa4672fc12e1d040",
-    "publisher_page_snapshot.json": "7bad0dbe7fb984baeebc93a59298b70029d0bb83b3c8e258620ddb3da2779510",
+    "latest.html": "d0b72db5787d8e6dec4be084be6b07cb86bcdd0e1c325f0da86b99dc34d8bb9b",
+    "latest.md": "4b9a6ccde90194df486e4853367aa4a2d7e3e792d2aa46228269acc704d95c99",
+    "observations.csv": "151a693a2564333dd0bd9d0d48d8b53cecb90e9e8cd0ddd224a947e706f7aeb8",
+    "publisher_page_reconciliation.json": "39f6bd0f0ece5588ef19bc7cd3caf5d81fe152d76fca09e7a276e03b015c1426",
+    "publisher_page_snapshot.json": "e48be3d48cd5be347f9ce0a9b8c23af70464c8756e067dc473cf5b0d673c2ead",
     "random_baselines.json": "8c6b33e2d80452b868f98c0d7f5cafb041c5358b50609f2f6c5be3998c744167",
     "regime_cases.csv": "5319d38188240f120d6e75bb80bb86baa8ae5198aa6eb5b523263053bdf9f945",
     "signal_events.json": "02d5a62c15fc6c7c83a56f319387e84d1b7f5f30cd2ca3b597117ba4ce95839d",
     "signals.csv": "f88c90cfe0970117fb384e4542d291179fca62150dbe0106b4608d877d76ab43",
-    "strategy_equity.csv": "30876806c91e1b8ea6c966eba35a9748803ee5a31cc3c95ab6b23bbc6bbe2128",
-    "strategy_summary.json": "bcd3d91a5f257e58cc78bd840089f0bb6c28af1dc885ec46eb38734d1e0230f1",
+    "strategy_equity.csv": "471447e2c60cd64ad4982738b28c8a68584a1ffbc330d15dd613f036beefde11",
+    "strategy_summary.json": "58cb020df7e3ab9577193189fd914be296bdc959eb98aed3adc86ef7374a4b4a",
     "strategy_trades.json": "4333491c032b14bca7b378550dfca8032fc4508addc6b5eba0b16645500b41da",
     "summary.json": "2d877581e22f0ad8d6fc8b1fcbbf62f455ecfeb2cf42d578acc77958826a4d35",
-    "vix_recovery.json": "3e6fbdd581f31f164e9ab2242963de4c5374cc45c1f9ee8f6d3bb8ef8a349f53",
+    "vix_recovery.json": "da8e80ce65980c4e9db2c9572c0c867f8575f93a86970c05c6ce3871952e4e53",
     "wsj_reconciliation.json": "e55389f0e770ffc17cea0f9668eea0c6d223b79d30f42d85206c4182ed40851c"
   }
 }
