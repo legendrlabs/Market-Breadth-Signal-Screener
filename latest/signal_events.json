@@ -16,7 +16,7 @@
     ],
     "RECOMMENDED_ACTION": "OBSERVE_ONLY",
     "REASON": "Historical replication incomplete; no trading/allocation authorization encoded",
-    "as_of_session": "2026-12-30",
+    "as_of_session": "2026-12-31",
     "signals": {
       "A": {
         "SIGNAL_STATUS": "DATA_HOLD",
@@ -100,13 +100,13 @@
       }
     },
     "metrics": {
-      "spx_close": 7331.43994140625,
+      "spx_close": 7265.60986328125,
       "strong_rally_streak": 0,
-      "spx_sma200": 7402.029165039063,
-      "spx_vs_sma200": -0.009536469265240988,
-      "spx_drawdown_252": -0.062347434164967575,
-      "vix_close": 16.82,
-      "vix_change_5_sessions": -0.03054755043227675
+      "spx_sma200": 7404.7767651367185,
+      "spx_vs_sma200": -0.018794206263002544,
+      "spx_drawdown_252": -0.070766754538093,
+      "vix_close": 17.69,
+      "vix_change_5_sessions": 0.12818877551020424
     }
   },
   "events": [
