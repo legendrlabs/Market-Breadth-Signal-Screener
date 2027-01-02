@@ -1,6 +1,6 @@
 # MBSS v0.1.3 — Independent research report
 
-As of UTC: 2027-01-01T03:48:55.578658+00:00 / completed NYSE session: 2026-12-31
+As of UTC: 2027-01-02T03:29:03.192322+00:00 / completed NYSE session: 2026-12-31
 
 **DATA_HOLD · SAFE_TO_ACT=False · OBSERVE_ONLY**
 
@@ -119,17 +119,17 @@ A missing completed XNYS session may be supplied only from an actual dated FRED 
 | secondary_source | https://finance.yahoo.com/quote/%5EVIX/history/ |
 | independent_provider | False |
 | method | observed_values_only; no imputation; Cboe-origin secondary publication |
-| as_of_utc | 2027-01-01T03:48:30.826746+00:00 |
+| as_of_utc | 2027-01-02T03:28:38.994816+00:00 |
 | requested_start | 1999-01-01 |
 | identified_missing_xnys_dates | ['1999-12-31'] |
-| recovered | [{'date': '1999-12-31', 'close': 24.64, 'provider_raw_close': 24.639999389648438, 'source': 'https://finance.yahoo.com/quote/%5EVIX/history/', 'retrieval_timestamp': '2027-01-01T03:48:30.826746+00:00', 'source_raw_sha256': '15eb6347afd964793f3cac660811010527ea68e7f00ceafbda7c8ccfac156024', 'origin': 'Cboe-index secondary distribution', 'independent_confirmation': False}] |
+| recovered | [{'date': '1999-12-31', 'close': 24.64, 'provider_raw_close': 24.639999389648438, 'source': 'https://finance.yahoo.com/quote/%5EVIX/history/', 'retrieval_timestamp': '2027-01-02T03:28:38.994816+00:00', 'source_raw_sha256': '61550090d520dca3b8df1a42ef0edb3ebf6d86e366ad620c7937862665372cd9', 'origin': 'Cboe-index secondary distribution', 'independent_confirmation': False}] |
 | unresolved_xnys_dates | [] |
-| raw_sha256 | 15eb6347afd964793f3cac660811010527ea68e7f00ceafbda7c8ccfac156024 |
-| raw_file | data/raw/20270101T034830349382Z/yahoo_vix_chart.json |
+| raw_sha256 | 61550090d520dca3b8df1a42ef0edb3ebf6d86e366ad620c7937862665372cd9 |
+| raw_file | data/raw/20270102T032838447992Z/yahoo_vix_chart.json |
 | download_url | https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?period1=945993600&period2=947289600&interval=1d |
 | eligible_for_signal | False |
 | errors | [] |
-| download_attempts | [{'url': 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=1999-12-31&coed=1999-12-31', 'status': 'FETCH_OR_PARSE_FAILED', 'raw_sha256': None, 'error': 'TimeoutError: The read operation timed out'}, {'url': 'https://fred.stlouisfed.org/data/VIXCLS', 'status': 'FETCH_OR_PARSE_FAILED', 'raw_sha256': None, 'error': 'TimeoutError: The read operation timed out'}, {'url': 'https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?period1=945993600&period2=947289600&interval=1d', 'status': 'OBSERVATIONS_COMPLETE', 'raw_sha256': '15eb6347afd964793f3cac660811010527ea68e7f00ceafbda7c8ccfac156024', 'raw_file': 'data/raw/20270101T034830349382Z/yahoo_vix_chart.json', 'overlap_checks': [{'date': '1999-12-27', 'cboe_close': 23.07, 'yahoo_close': 23.06999969482422, 'match': True}, {'date': '1999-12-28', 'cboe_close': 22.97, 'yahoo_close': 22.969999313354492, 'match': True}, {'date': '1999-12-29', 'cboe_close': 23.09, 'yahoo_close': 23.09000015258789, 'match': True}, {'date': '1999-12-30', 'cboe_close': 24.76, 'yahoo_close': 24.760000228881836, 'match': True}, {'date': '2000-01-03', 'cboe_close': 24.21, 'yahoo_close': 24.209999084472656, 'match': True}, {'date': '2000-01-04', 'cboe_close': 27.01, 'yahoo_close': 27.010000228881836, 'match': True}, {'date': '2000-01-05', 'cboe_close': 26.41, 'yahoo_close': 26.40999984741211, 'match': True}, {'date': '2000-01-06', 'cboe_close': 25.73, 'yahoo_close': 25.729999542236328, 'match': True}, {'date': '2000-01-07', 'cboe_close': 21.72, 'yahoo_close': 21.719999313354492, 'match': True}]}] |
+| download_attempts | [{'url': 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=1999-12-31&coed=1999-12-31', 'status': 'FETCH_OR_PARSE_FAILED', 'raw_sha256': None, 'error': 'TimeoutError: The read operation timed out'}, {'url': 'https://fred.stlouisfed.org/data/VIXCLS', 'status': 'FETCH_OR_PARSE_FAILED', 'raw_sha256': None, 'error': 'TimeoutError: The read operation timed out'}, {'url': 'https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?period1=945993600&period2=947289600&interval=1d', 'status': 'OBSERVATIONS_COMPLETE', 'raw_sha256': '61550090d520dca3b8df1a42ef0edb3ebf6d86e366ad620c7937862665372cd9', 'raw_file': 'data/raw/20270102T032838447992Z/yahoo_vix_chart.json', 'overlap_checks': [{'date': '1999-12-27', 'cboe_close': 23.07, 'yahoo_close': 23.06999969482422, 'match': True}, {'date': '1999-12-28', 'cboe_close': 22.97, 'yahoo_close': 22.969999313354492, 'match': True}, {'date': '1999-12-29', 'cboe_close': 23.09, 'yahoo_close': 23.09000015258789, 'match': True}, {'date': '1999-12-30', 'cboe_close': 24.76, 'yahoo_close': 24.760000228881836, 'match': True}, {'date': '2000-01-03', 'cboe_close': 24.21, 'yahoo_close': 24.209999084472656, 'match': True}, {'date': '2000-01-04', 'cboe_close': 27.01, 'yahoo_close': 27.010000228881836, 'match': True}, {'date': '2000-01-05', 'cboe_close': 26.41, 'yahoo_close': 26.40999984741211, 'match': True}, {'date': '2000-01-06', 'cboe_close': 25.73, 'yahoo_close': 25.729999542236328, 'match': True}, {'date': '2000-01-07', 'cboe_close': 21.72, 'yahoo_close': 21.719999313354492, 'match': True}]}] |
 
 
 
@@ -180,7 +180,7 @@ Source-only NYSE observations, not Carson/NDR-validated A/C signals. As-of versu
 | zbt_ema10 | 0.4570462389756867 |
 | expansion_days_10 | 3.0 |
 | source | https://www.mcoscillator.com/data/osc_data/OSC-DATA.xls |
-| retrieval_timestamp | 2027-01-01T03:48:30.483133+00:00 |
+| retrieval_timestamp | 2027-01-02T03:28:38.662638+00:00 |
 | ndr_comparability_validated | False |
 
 
@@ -206,7 +206,7 @@ This checks two public representations from the same publisher; it is not an ind
 | xls_declines | 1838 |
 | delta_advances | 0 |
 | delta_declines | 0 |
-| raw_sha256 | ceada6161dec5186b210e04cc6863daa40659d30f7e9460dae2bda79e30217c8 |
+| raw_sha256 | 287ab1b98e2fed57db481b6d4f7fe6097a3337cec72a6c631a763648934a26ba |
 | eligible_for_signal | False |
 | independent_source | False |
 | wsj_independently_verified | False |
@@ -230,10 +230,10 @@ Prior-run immutable observations are compared at identical session and field, wi
 | Field | Value |
 |---|---|
 | status | NO_REVISIONS_IN_OVERLAP |
-| previous_run_id | 52895683046 |
-| prior_observations_sha256 | 151a693a2564333dd0bd9d0d48d8b53cecb90e9e8cd0ddd224a947e706f7aeb8 |
-| same_day_pairs_compared | 256 |
-| overlap_dates | 128 |
+| previous_run_id | 53084303283 |
+| prior_observations_sha256 | 9bd1b643a9c911e7ab1af3565dc2aee80c9bd0c5f41f8c078c19b7c5e758ba25 |
+| same_day_pairs_compared | 258 |
+| overlap_dates | 129 |
 | revised_dates | [] |
 | affected_latest_10_sessions | False |
 | has_revisions | False |
@@ -286,7 +286,7 @@ Not official S&P500 breadth or NYSE A/D. Only same-session holdings and complete
 | observation_date | 2026-12-31 |
 | source | https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx |
 | price_source | Yahoo daily spark close |
-| retrieval_timestamp | 2027-01-01T03:48:51.420957+00:00 |
+| retrieval_timestamp | 2027-01-02T03:28:59.774816+00:00 |
 | expected_count | 503 |
 | covered_count | 0 |
 | missing_count | 503 |
@@ -325,7 +325,7 @@ No external reference supplied.
 |---|---|---|---|---|---|---|---|
 | SPY Buy & Hold | +683.22% | +7.92% | +19.28% | 0.493 | -55.19% | +100.00% | +0.00% |
 | B 6m | +95.40% | +2.51% | +5.37% | 0.490 | -18.86% | +9.32% | +587.82% |
-| B 12m | +217.91% | +4.38% | +6.78% | 0.667 | -18.86% | +18.65% | +465.31% |
+| B 12m | +217.91% | +4.38% | +6.79% | 0.667 | -18.86% | +18.65% | +465.30% |
 | D 6m | +46.55% | +1.43% | +5.62% | 0.280 | -16.18% | +11.53% | +636.67% |
 | D 12m | +80.76% | +2.22% | +8.16% | 0.310 | -18.61% | +22.92% | +602.45% |
 
